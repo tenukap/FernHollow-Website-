@@ -1,51 +1,45 @@
-import { useEffect, useRef, useState } from 'react';
-import Header from './components/Header.jsx';
-import Hero from './components/Hero.jsx';
-import Loader from './components/Loader.jsx';
-import SoundToggle from './components/SoundToggle.jsx';
-import Valley from './components/Valley.jsx';
-import { createAudio } from './scene/createAudio.js';
+import { useEffect } from 'react';
+import { useRoute } from './router.jsx';
+import PageLayout from './components/PageLayout.jsx';
+import Home from './pages/Home.jsx';
+import Flowers from './pages/Flowers.jsx';
+import Weddings from './pages/Weddings.jsx';
+import About from './pages/About.jsx';
+import Journal from './pages/Journal.jsx';
+import Article from './pages/Article.jsx';
+import Enquire from './pages/Enquire.jsx';
+import NotFound from './pages/NotFound.jsx';
+import { articles } from './data/journal.js';
+
+const pages = {
+  '/flowers': { title: 'Flowers', Page: Flowers },
+  '/weddings': { title: 'Weddings & events', Page: Weddings },
+  '/about': { title: 'About', Page: About },
+  '/journal': { title: 'Journal', Page: Journal },
+  '/enquire': { title: 'Enquire', Page: Enquire },
+};
+
+function match(path) {
+  if (pages[path]) return pages[path];
+  const article = articles.find((a) => path === `/journal/${a.slug}`);
+  if (article) return { title: article.title, Page: Article, props: { article } };
+  return { title: 'Page not found', Page: NotFound };
+}
 
 export default function App() {
-  const [ready, setReady] = useState(false);
-  const [showUi, setShowUi] = useState(false);
-  const [soundOn, setSoundOn] = useState(false);
-  const valleyRef = useRef(null);
-  const audioRef = useRef(null);
-  if (audioRef.current === null) audioRef.current = createAudio();
+  const { path, search } = useRoute();
+  const isHome = path === '/';
+  const route = isHome ? null : match(path);
 
-  useEffect(() => () => audioRef.current.destroy(), []);
+  useEffect(() => {
+    document.title = route ? `${route.title} | Fernhollow` : 'Fernhollow | Flowers';
+  }, [route]);
 
-  // hovering the arrow pauses the flight, scatters the flowers and muffles the sound
-  const hover = (on) => {
-    valleyRef.current?.setHover(on);
-    audioRef.current.muffle(on);
-  };
-
+  if (isHome) return <Home />;
+  const { Page, props } = route;
   return (
-    <>
-      <Valley
-        valleyRef={valleyRef}
-        onReady={() => setReady(true)}
-        onIntroDone={() => setShowUi(true)}
-        onError={() => {
-          // no 3D (WebGL off, or the scene failed to load): still show the page
-          setReady(true);
-          setShowUi(true);
-        }}
-      />
-      <div className="vig" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
-      <div className={showUi ? 'ui on' : 'ui'}>
-        <Header />
-        <Hero onHover={hover} onFocusChange={(on) => valleyRef.current?.setHover(on)} />
-        <div className="corner">
-          <span>Scroll to wander</span>
-          <i />
-          <SoundToggle on={soundOn} onToggle={() => setSoundOn(audioRef.current.toggle())} />
-        </div>
-      </div>
-      <Loader done={ready} />
-    </>
+    <PageLayout>
+      <Page key={path + search} {...props} />
+    </PageLayout>
   );
 }

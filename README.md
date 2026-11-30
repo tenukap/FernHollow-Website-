@@ -1,7 +1,7 @@
 # Fernhollow
 
-A one-page 3D landing site: a night valley of flowers that blooms as you move through it.
-Built with React, Vite and Three.js. A Renegade IT studio showcase build.
+A concept website for a flower studio, built by Renegade with React, Vite and Three.js.
+It is not a real shop: the enquiry form does not send or store anything.
 
 ## Run locally
 
@@ -10,20 +10,29 @@ npm install
 npm run dev
 ```
 
-## Deploy to Vercel
+## Deploy
 
-1. In Vercel, choose **Add New > Project** and import this repository.
-2. Keep the detected **Vite** preset (build `npm run build`, output `dist`).
-3. Deploy. No environment variables are needed.
+Vercel is linked to this repository, so pushes to `main` deploy automatically.
+`vercel.json` makes page links such as `/flowers` work on refresh.
+
+## Pages
+
+| Path | Page |
+| --- | --- |
+| `/` | 3D night valley home |
+| `/flowers` | Arrangements with occasion filter |
+| `/weddings` | Weddings and events |
+| `/about` | About the studio |
+| `/journal`, `/journal/:slug` | Articles |
+| `/enquire` | Demo enquiry form |
 
 ## Structure
 
 | Path | What it does |
 | --- | --- |
-| `src/App.jsx` | Page state and layout |
-| `src/components/` | Header, hero, sound toggle, loader, canvas host |
-| `src/scene/createValley.js` | Three.js scene, shaders, input and frame loop; `destroy()` releases it |
-| `src/scene/createAudio.js` | Ambient sound generated with the Web Audio API |
-| `src/styles.css` | Styles and font faces |
-
-The header links and the arrow button are placeholders.
+| `src/router.jsx` | Small History API router and `Link` component |
+| `src/pages/` | One component per page |
+| `src/components/` | Header, footer, layout, flower artwork, home page parts |
+| `src/data/` | Arrangements and journal articles (edit content here) |
+| `src/scene/` | Three.js scene and ambient sound |
+| `src/styles.css`, `src/pages.css` | Home styles and inner page styles |
