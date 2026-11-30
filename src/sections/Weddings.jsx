@@ -17,35 +17,35 @@ const steps = [
 
 export default function Weddings() {
   return (
-    <>
-      <section className="split">
+    <section id="weddings" className="section">
+      <div className="split">
         <div className="page-head">
           <p className="eyebrow">Weddings &amp; events</p>
-          <h1>For days that gather people.</h1>
+          <h2 className="title">For days that gather people.</h2>
           <p className="lead">Flowers planned around your place, your colours and the season.</p>
-          <Link className="btn" to="/enquire?occasion=Wedding">Tell us about your day</Link>
+          <Link className="btn" to="/?occasion=Wedding#enquire">Tell us about your day</Link>
         </div>
         <Bouquet seed={88} count={18} colors={[palette.cream, palette.coral, palette.pink]} />
-      </section>
+      </div>
       <ul className="grid two">
         {offers.map(([title, text]) => (
           <li key={title} className="card pad">
-            <h2>{title}</h2>
+            <h3>{title}</h3>
             <p>{text}</p>
           </li>
         ))}
       </ul>
-      <section className="band">
-        <h2 className="section-title">How it works</h2>
+      <div className="band">
+        <h3 className="sub-title">How it works</h3>
         <ol className="steps">
           {steps.map(([title, text]) => (
             <li key={title}>
-              <h3>{title}</h3>
+              <h4>{title}</h4>
               <p>{text}</p>
             </li>
           ))}
         </ol>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

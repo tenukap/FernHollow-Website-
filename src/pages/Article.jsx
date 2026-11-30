@@ -14,7 +14,7 @@ export default function Article({ article }) {
           <p>{text}</p>
         </section>
       ))}
-      <Link className="text-link" to="/journal">Back to the journal</Link>
+      <Link className="text-link" to="/#journal">Back to the journal</Link>
     </article>
   );
 }

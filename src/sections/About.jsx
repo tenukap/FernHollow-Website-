@@ -9,29 +9,29 @@ const values = [
 
 export default function About() {
   return (
-    <>
-      <section className="split">
+    <section id="about" className="section">
+      <div className="split">
         <div className="page-head">
           <p className="eyebrow">About</p>
-          <h1>Rooted in nature.</h1>
+          <h2 className="title">Rooted in nature.</h2>
           <p className="lead">
             Fernhollow imagines a flower studio that works the way a valley grows: slowly,
             with the season, and with space for every stem.
           </p>
         </div>
         <Bouquet seed={101} count={16} colors={[palette.lilac, palette.sky, palette.cream]} />
-      </section>
-      <section className="band">
-        <h2 className="section-title">What we care about</h2>
+      </div>
+      <div className="band">
+        <h3 className="sub-title">What we care about</h3>
         <ol className="steps three">
           {values.map(([title, text]) => (
             <li key={title}>
-              <h3>{title}</h3>
+              <h4>{title}</h4>
               <p>{text}</p>
             </li>
           ))}
         </ol>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

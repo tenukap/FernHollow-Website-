@@ -8,12 +8,12 @@ export default function Flowers() {
   const shown = arrangements.filter((a) => filter === 'All' || a.occasion === filter);
 
   return (
-    <>
-      <section className="page-head">
+    <section id="flowers" className="section">
+      <div className="page-head">
         <p className="eyebrow">The collection</p>
-        <h1>Gathered for the moment.</h1>
+        <h2 className="title">Gathered for the moment.</h2>
         <p className="lead">Six starting points. Each one shifts with what is in season.</p>
-      </section>
+      </div>
       <div className="filters" role="group" aria-label="Filter by occasion">
         {occasions.map((o) => (
           <button key={o} className="chip" aria-pressed={filter === o} onClick={() => setFilter(o)}>{o}</button>
@@ -25,15 +25,15 @@ export default function Flowers() {
             <Bouquet seed={a.seed} colors={a.colors} />
             <div className="card-body">
               <p className="eyebrow">{a.occasion}</p>
-              <h2>{a.name}</h2>
+              <h3>{a.name}</h3>
               <p>{a.note}</p>
-              <Link className="text-link" to={`/enquire?arrangement=${a.id}`}>
+              <Link className="text-link" to={`/?arrangement=${a.id}#enquire`}>
                 Enquire about {a.name}
               </Link>
             </div>
           </li>
         ))}
       </ul>
-    </>
+    </section>
   );
 }

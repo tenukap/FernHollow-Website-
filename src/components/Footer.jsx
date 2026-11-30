@@ -1,19 +1,21 @@
 import { Link } from '../router.jsx';
+import { sections } from './Header.jsx';
 
-export default function Footer() {
+export default function Footer({ cta = false }) {
   return (
     <footer className="site-footer">
-      <div className="footer-cta">
-        <h2>Have a day worth flowering?</h2>
-        <Link className="btn" to="/enquire">Start an enquiry</Link>
-      </div>
+      {cta && (
+        <div className="footer-cta">
+          <h2>Have a day worth flowering?</h2>
+          <Link className="btn" to="/#enquire">Start an enquiry</Link>
+        </div>
+      )}
       <div className="footer-row">
         <span className="footer-logo">Fernhollow</span>
         <nav aria-label="Footer">
-          <Link to="/flowers">Flowers</Link>
-          <Link to="/weddings">Weddings</Link>
-          <Link to="/about">About</Link>
-          <Link to="/journal">Journal</Link>
+          {sections.map(([id, label]) => (
+            <Link key={id} to={`/#${id}`}>{label}</Link>
+          ))}
         </nav>
       </div>
       <p className="footer-note">

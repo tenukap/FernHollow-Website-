@@ -17,21 +17,24 @@ Vercel is linked to this repository, so pushes to `main` deploy automatically.
 
 ## Pages
 
-| Path | Page |
+One page for browsing, separate pages only for long reading.
+
+| Path | What you see |
 | --- | --- |
-| `/` | 3D night valley home |
-| `/flowers` | Arrangements with occasion filter |
-| `/weddings` | Weddings and events |
-| `/about` | About the studio |
-| `/journal`, `/journal/:slug` | Articles |
-| `/enquire` | Demo enquiry form |
+| `/` | One page: 3D hero, then flowers, weddings, about, journal list and enquiry form |
+| `/#flowers`, `/#enquire`, ... | A section of that page |
+| `/journal/:slug` | A journal article (its own page, so it can be shared) |
+| anything else | "Not found" page |
+
+Old links such as `/flowers` jump to the matching section.
 
 ## Structure
 
 | Path | What it does |
 | --- | --- |
 | `src/router.jsx` | Small History API router and `Link` component |
-| `src/pages/` | One component per page |
+| `src/pages/` | Home (the one page), article and not found |
+| `src/sections/` | One component per home page section |
 | `src/components/` | Header, footer, layout, flower artwork, home page parts |
 | `src/data/` | Arrangements and journal articles (edit content here) |
 | `src/scene/` | Three.js scene and ambient sound |

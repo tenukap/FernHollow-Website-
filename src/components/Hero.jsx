@@ -11,7 +11,7 @@ export default function Hero({ onHover, onFocusChange }) {
       </p>
       <Link
         className="go"
-        to="/flowers"
+        to="/#flowers"
         aria-label="See our flowers"
         onPointerEnter={() => onHover(true)}
         onPointerLeave={() => onHover(false)}
@@ -19,7 +19,7 @@ export default function Hero({ onHover, onFocusChange }) {
         onBlur={() => onFocusChange(false)}
       >
         <svg viewBox="0 0 24 24">
-          <path d="M4 12h16M14 6l6 6-6 6" />
+          <path d="M12 4v16M6 14l6 6 6-6" />
         </svg>
       </Link>
     </section>

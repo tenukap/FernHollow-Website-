@@ -1,30 +1,44 @@
-import { useState } from 'react';
-import { Link, useRoute } from '../router.jsx';
+import { useEffect, useState } from 'react';
+import { Link } from '../router.jsx';
 
-const links = [
-  ['/flowers', 'Flowers'],
-  ['/weddings', 'Weddings'],
-  ['/about', 'About'],
-  ['/journal', 'Journal'],
+export const sections = [
+  ['flowers', 'Flowers'],
+  ['weddings', 'Weddings'],
+  ['about', 'About'],
+  ['journal', 'Journal'],
+  ['enquire', 'Enquire'],
 ];
 
-export default function Header() {
-  const { path } = useRoute();
+export default function Header({ active = '', solid = false }) {
   const [open, setOpen] = useState(false);
-  const current = (to) => (path === to || path.startsWith(`${to}/`) ? 'page' : undefined);
   const close = () => setOpen(false);
+  const current = (id) => (active === id ? 'location' : undefined);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === 'Escape' && close();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
-    <header className="site-header">
+    <header className={solid || open ? 'site-header solid' : 'site-header'}>
       <Link className="logo" to="/" onClick={close}>Fernhollow</Link>
       <button className="menu-btn" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
         {open ? 'Close' : 'Menu'}
       </button>
       <nav id="site-nav" className={open ? 'site-nav open' : 'site-nav'} aria-label="Main">
-        {links.map(([to, label]) => (
-          <Link key={to} to={to} aria-current={current(to)} onClick={close}>{label}</Link>
+        {sections.map(([id, label]) => (
+          <Link
+            key={id}
+            className={id === 'enquire' ? 'pill' : undefined}
+            to={`/#${id}`}
+            aria-current={current(id)}
+            onClick={close}
+          >
+            {label}
+          </Link>
         ))}
-        <Link className="pill" to="/enquire" aria-current={current('/enquire')} onClick={close}>Enquire</Link>
       </nav>
     </header>
   );

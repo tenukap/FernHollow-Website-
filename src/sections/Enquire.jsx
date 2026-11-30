@@ -1,24 +1,31 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { arrangements } from '../data/arrangements.js';
+import { useRoute } from '../router.jsx';
 
 const kinds = ['Bouquet', 'Wedding', 'Event', 'Something else'];
 
 // Demo only: nothing is sent or stored. To make this real, send \`values\`
 // to a form service or your own API inside submit().
 export default function Enquire() {
-  const params = new URLSearchParams(window.location.search);
-  const picked = arrangements.find((a) => a.id === params.get('arrangement'));
-  const asked = params.get('occasion');
-
-  const [values, setValues] = useState({
-    name: '',
-    email: '',
-    occasion: kinds.includes(asked) ? asked : 'Bouquet',
-    date: '',
-    message: picked ? `I would like to ask about the ${picked.name} arrangement.` : '',
-  });
+  const route = useRoute();
+  const [values, setValues] = useState({ name: '', email: '', occasion: 'Bouquet', date: '', message: '' });
   const [errors, setErrors] = useState({});
   const [done, setDone] = useState(false);
+
+  // "Enquire about ..." links add to the address; fill the form without losing what was typed
+  useEffect(() => {
+    const params = new URLSearchParams(route.search);
+    const picked = arrangements.find((a) => a.id === params.get('arrangement'));
+    const asked = params.get('occasion');
+    if (!picked && !kinds.includes(asked)) return;
+    setValues((v) => ({
+      ...v,
+      occasion: picked ? 'Bouquet' : asked,
+      message: picked ? `I would like to ask about the ${picked.name} arrangement.` : v.message,
+    }));
+    setErrors({});
+    setDone(false);
+  }, [route]);
 
   const set = (key) => (e) => setValues({ ...values, [key]: e.target.value });
 
@@ -48,15 +55,15 @@ export default function Enquire() {
   });
 
   return (
-    <div className="enquire">
+    <section id="enquire" className="section enquire">
       <div className="page-head">
         <p className="eyebrow">Enquire</p>
-        <h1>Tell us what you need.</h1>
+        <h2 className="title">Tell us what you need.</h2>
         <p className="lead">This is a demo form. Nothing you type is sent or saved.</p>
       </div>
       {done ? (
         <div className="card pad" role="status">
-          <h2>Demo complete</h2>
+          <h3>Demo complete</h3>
           <p>
             The form works, but this is a concept site, so your enquiry about
             “{values.occasion.toLowerCase()}” was not sent to anyone.
@@ -77,6 +84,6 @@ export default function Enquire() {
           <button className="btn" type="submit">Try the enquiry</button>
         </form>
       )}
-    </div>
+    </section>
   );
 }

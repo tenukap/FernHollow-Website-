@@ -165,16 +165,18 @@ export function createValley(host, { onReady, onIntroDone }) {
   let prog = 0.0, vel = 0, speedFlight = 1, hoverT = 0, hoverTarget = 0;
   const mouse = new THREE.Vector2(9, 9), mouseS = new THREE.Vector2(9, 9);
   let lastTouch = null;
+  let active = true;                 // false while the scene is scrolled out of view
   // every window listener is tied to one AbortController, so destroy() removes them all
   const listeners = new AbortController();
   const { signal } = listeners;
-  addEventListener('wheel', e => { e.preventDefault(); vel += clamp(e.deltaY, -120, 120) * 0.0000062; }, { passive: false, signal });
+  // passive: the page keeps scrolling normally, and the flight speeds up along with it
+  addEventListener('wheel', e => { if (active) vel += clamp(e.deltaY, -120, 120) * 0.0000062; }, { passive: true, signal });
   addEventListener('touchstart', e => { lastTouch = e.touches[0].clientY; }, { passive: true, signal });
   addEventListener('touchmove', e => { if (lastTouch == null) return; const y = e.touches[0].clientY; vel += (lastTouch - y) * 0.0000062 * 20 / 8; lastTouch = y; }, { passive: true, signal });
-  addEventListener('pointermove', e => { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); }, { signal });
+  addEventListener('pointermove', e => { const b = host.getBoundingClientRect(); mouse.set((e.clientX - b.left) / b.width * 2 - 1, -((e.clientY - b.top) / b.height * 2 - 1)); }, { signal });
   document.addEventListener('pointerleave', () => mouse.set(9, 9), { signal });
 
-  function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  function resize() { const w = host.clientWidth || innerWidth, h = host.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
     U.uAspect.value = w / h; U.uPx.value = renderer.getPixelRatio() * h / 900; }
   addEventListener('resize', resize, { signal }); resize();
 
@@ -184,7 +186,7 @@ export function createValley(host, { onReady, onIntroDone }) {
   let t0 = null, last = 0, introDone = false, loaded = false, rafId = 0, destroyed = false;
   const vigEl = document.documentElement;
   function frame(now) {
-    rafId = requestAnimationFrame(frame);
+    rafId = 0;
     if (t0 === null) t0 = now;
     const t = (now - t0) / 1000, dt = Math.min(.1, (now - last) / 1000 || .016); last = now;
     hoverT += (hoverTarget - hoverT) * (1 - Math.exp(-dt / .55));
@@ -209,11 +211,17 @@ export function createValley(host, { onReady, onIntroDone }) {
     renderer.render(scene, camera);
     if (!loaded) { loaded = true; document.fonts.ready.then(() => { if (!destroyed) onReady(); }); }
     if (!introDone && t > INTRO * .85) { introDone = true; onIntroDone(); }
+    // keep going while visible (and always long enough to finish the intro)
+    if (!destroyed && (active || !introDone)) rafId = requestAnimationFrame(frame);
   }
   rafId = requestAnimationFrame(frame);
 
   return {
     setHover(on) { hoverTarget = on ? 1 : 0; },
+    setActive(on) {
+      active = on;
+      if (on && !rafId && !destroyed) { last = performance.now(); rafId = requestAnimationFrame(frame); }
+    },
     // React runs effects twice in development, so everything created here must be released
     destroy() {
       destroyed = true;
