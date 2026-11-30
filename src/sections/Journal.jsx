@@ -1,6 +1,5 @@
-import Bouquet from '../components/Bouquet.jsx';
+import Photo from '../components/Photo.jsx';
 import { articles } from '../data/journal.js';
-import { palette } from '../data/arrangements.js';
 import { Link } from '../router.jsx';
 
 export default function Journal() {
@@ -14,7 +13,7 @@ export default function Journal() {
       <ul className="grid">
         {articles.map((a) => (
           <li key={a.slug} className="card">
-            <Bouquet seed={a.seed} count={7} colors={Object.values(palette)} />
+            <Photo photo={a.photo} ratio={[4, 3]} sizes="(max-width: 620px) 92vw, 380px" />
             <div className="card-body">
               <p className="eyebrow">{a.kind}</p>
               <h3>{a.title}</h3>

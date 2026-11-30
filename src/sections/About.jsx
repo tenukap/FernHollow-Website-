@@ -1,5 +1,5 @@
-import Bouquet from '../components/Bouquet.jsx';
-import { palette } from '../data/arrangements.js';
+import Photo from '../components/Photo.jsx';
+import { photos } from '../data/photos.js';
 
 const values = [
   ['Season first', 'The week decides the stems. We design with what looks its best.'],
@@ -19,7 +19,7 @@ export default function About() {
             with the season, and with space for every stem.
           </p>
         </div>
-        <Bouquet seed={101} count={16} colors={[palette.lilac, palette.sky, palette.cream]} />
+        <Photo photo={photos.about} className="feature" sizes="(max-width: 900px) 92vw, 460px" />
       </div>
       <div className="band">
         <h3 className="sub-title">What we care about</h3>

@@ -1,10 +1,12 @@
+import { photos } from './photos.js';
+
 export const articles = [
   {
     slug: 'keep-cut-flowers-fresh',
     title: 'How to keep cut flowers fresh',
     kind: 'Care',
     intro: 'A few small habits help a bouquet last longer.',
-    seed: 5,
+    photo: photos.care,
     sections: [
       ['Start clean', 'Wash the vase before you use it. Bacteria in the water can block stems and shorten the life of the flowers.'],
       ['Trim the stems', 'Cut a little off each stem at an angle with a sharp blade, then put the flowers straight into water.'],
@@ -18,7 +20,7 @@ export const articles = [
     title: 'Choosing flowers for an occasion',
     kind: 'Guide',
     intro: 'Begin with the feeling you want to send, then pick colours and shape.',
-    seed: 19,
+    photo: photos.occasion,
     sections: [
       ['Name the feeling', 'Celebration, comfort and thanks each call for a different mood. Decide that first.'],
       ['Let colour speak', 'Warm tones tend to feel lively. Creams and cool tones tend to feel calm. Meanings differ between cultures and families, so ask if you are unsure.'],
@@ -31,7 +33,7 @@ export const articles = [
     title: 'Why we design around the season',
     kind: 'Studio notes',
     intro: 'Letting the season lead changes how a bouquet is planned.',
-    seed: 31,
+    photo: photos.seasonal,
     sections: [
       ['Start with what is good now', 'Instead of fixing every stem in advance, we choose a mood and palette, then pick the flowers that look their best that week.'],
       ['Expect variation', 'Two bouquets with the same name will not be identical. The colours and shape stay true while the stems change.'],

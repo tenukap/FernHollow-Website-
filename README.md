@@ -36,6 +36,12 @@ Old links such as `/flowers` jump to the matching section.
 | `src/pages/` | Home (the one page), article and not found |
 | `src/sections/` | One component per home page section |
 | `src/components/` | Header, footer, layout, flower artwork, home page parts |
-| `src/data/` | Arrangements and journal articles (edit content here) |
+| `src/data/` | Arrangements, journal articles and photo list (edit content here) |
 | `src/scene/` | Three.js scene and ambient sound |
 | `src/styles.css`, `src/pages.css` | Home styles and inner page styles |
+
+## Photos
+
+Sample photos come from Unsplash under the [Unsplash License](https://unsplash.com/license)
+and are loaded from Unsplash's image server. Each shows a credit linking to its photo page;
+the list is in `src/data/photos.js`. If one fails to load, drawn flowers appear instead.

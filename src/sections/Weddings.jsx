@@ -1,5 +1,5 @@
-import Bouquet from '../components/Bouquet.jsx';
-import { palette } from '../data/arrangements.js';
+import Photo from '../components/Photo.jsx';
+import { photos } from '../data/photos.js';
 import { Link } from '../router.jsx';
 
 const offers = [
@@ -25,7 +25,7 @@ export default function Weddings() {
           <p className="lead">Flowers planned around your place, your colours and the season.</p>
           <Link className="btn" to="/?occasion=Wedding#enquire">Tell us about your day</Link>
         </div>
-        <Bouquet seed={88} count={18} colors={[palette.cream, palette.coral, palette.pink]} />
+        <Photo photo={photos.weddings} className="feature" sizes="(max-width: 900px) 92vw, 460px" />
       </div>
       <ul className="grid two">
         {offers.map(([title, text]) => (

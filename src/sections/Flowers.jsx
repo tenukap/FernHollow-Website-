@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Bouquet from '../components/Bouquet.jsx';
+import Photo from '../components/Photo.jsx';
 import { arrangements, occasions } from '../data/arrangements.js';
 import { Link } from '../router.jsx';
 
@@ -22,7 +22,7 @@ export default function Flowers() {
       <ul className="grid">
         {shown.map((a) => (
           <li key={a.id} className="card">
-            <Bouquet seed={a.seed} colors={a.colors} />
+            <Photo photo={a.photo} ratio={[4, 5]} sizes="(max-width: 620px) 92vw, 380px" />
             <div className="card-body">
               <p className="eyebrow">{a.occasion}</p>
               <h3>{a.name}</h3>

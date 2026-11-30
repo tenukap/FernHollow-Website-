@@ -19,7 +19,8 @@ export default function Footer({ cta = false }) {
         </nav>
       </div>
       <p className="footer-note">
-        Fernhollow is a concept project by Renegade. It is not a real shop, and enquiries are not sent.
+        Fernhollow is a concept project by Renegade. It is not a real shop, and enquiries are not sent. Photos are
+        samples from Unsplash photographers, not the work of a Fernhollow studio.
       </p>
     </footer>
   );
